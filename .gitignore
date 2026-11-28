@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# OpenF1 cache & generated datasets
+data/openf1_cache/
+data/fastf1_cache/
+data/raw/*.pkl
+data/raw/*.parquet
+data/processed/*.npz
+data/processed/*.pkl
+data/processed/*.parquet
+
+# Trained model weights (keep directory tracked)
+checkpoints/*.pt
+checkpoints/*.json
