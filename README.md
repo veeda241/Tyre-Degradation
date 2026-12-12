@@ -1,7 +1,5 @@
 # Physics-Informed Multi-Task Sequence Modeling for Formula 1 Tyre Degradation and Thermal Cliff Prediction
 
-> **Suggested GitHub Repository Name:** `physics-informed-f1-tyre-degradation`
-
 A modular PyTorch + OpenF1 / FastF1 telemetry pipeline that transforms raw racing-line traces `(X, Y, Speed, Throttle, Brake)` into tyre-wear physics features, trains a **Context Fusion + 2-Layer Stacked GRU** multi-task network across race stints, and powers an interactive Streamlit + Plotly **"What-If" Racing-Line Simulator**.
 
 ---
@@ -109,7 +107,13 @@ Tyre-Degradation/
 
 ### 1. Install Dependencies
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/veeda241/Tyre-Degradation.git
+cd Tyre-Degradation
+python -m venv .venv
+# macOS and Linux
+source .venv/bin/activate
+# On Windows PowerShell use .\.venv\Scripts\Activate.ps1 instead
+python -m pip install -r requirements.txt
 ```
 
 ### 2. Extract Real Telemetry, Engineer Physics Features & Train
