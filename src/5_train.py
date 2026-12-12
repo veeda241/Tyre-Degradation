@@ -264,6 +264,13 @@ def train_pipeline(
     return {"checkpoint": str(ckpt_file), "metrics": best_metrics, "history": history}
 
 
+def positive_int(value: str) -> int:
+    count = int(value)
+    if count < 1:
+        raise argparse.ArgumentTypeError("expected a positive integer")
+    return count
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Phase 5: Train Multi-Task Tire Degradation GRU.")
     parser.add_argument(
@@ -272,8 +279,8 @@ def main() -> None:
         default=config.PROCESSED_DATA_DIR / "processed_stints.pkl",
         help="Path to Phase 2 processed stints pickle",
     )
-    parser.add_argument("--epochs", type=int, default=config.TRAIN_CONFIG["epochs"])
-    parser.add_argument("--batch-size", type=int, default=config.TRAIN_CONFIG["batch_size"])
+    parser.add_argument("--epochs", type=positive_int, default=config.TRAIN_CONFIG["epochs"])
+    parser.add_argument("--batch-size", type=positive_int, default=config.TRAIN_CONFIG["batch_size"])
     parser.add_argument("--lr", type=float, default=config.TRAIN_CONFIG["lr"])
     parser.add_argument(
         "--demo",
